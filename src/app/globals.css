@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #__next { height: 100%; }
+
+
+/* Background and theming */
+:root {
+  --bg-start: 255, 255, 255;
+  --bg-end: 241, 245, 249;
+}
+.dark {
+  --bg-start: 2, 6, 23; /* slate-950 */
+  --bg-end: 15, 23, 42; /* slate-900 */
+}
+
+body {
+  background: radial-gradient(1200px circle at 0% 0%, rgba(var(--bg-start),0.9), transparent),
+              radial-gradient(1200px circle at 100% 0%, rgba(var(--bg-end),0.9), transparent),
+              linear-gradient(180deg, rgba(var(--bg-start),1), rgba(var(--bg-end),1));
+}
+
+.card-surface {
+  @apply rounded-xl border border-gray-200/60 bg-white/70 backdrop-blur-sm shadow-soft dark:bg-gray-900/60 dark:border-gray-700/60;
+}
+
+.section-title {
+  @apply text-xl font-semibold mb-2 tracking-tight;
+}
